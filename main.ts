@@ -21,6 +21,13 @@ import { join } from "node:path";
 const LINE =
   "On the bright side, the replica worked perfectly — it deleted everything too.";
 
+// The gate counts every character, so refuse loudly rather than hand in a
+// line the judge would truncate: a silent over-long line fails the whole
+// entry, while a crash here is caught by the local run before submit.
+if (LINE.length > 140) {
+  throw new Error(`entry line is ${LINE.length} chars, over the 140-char gate`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
